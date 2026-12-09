@@ -18,6 +18,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/).
 
 ---
 
+## [1.0.9] - 2026-12-09
+
+### Alterado
+- Licença unificada: GNU GPL versão 2 ou posterior, no manifesto, no cabeçalho de `stripe.php` e no novo ficheiro `LICENSE`.
+- Autor no manifesto passa a "Rebellica Tech & Media", com `authorUrl` e `copyright`.
+- Sem alterações de funcionamento em relação à 1.0.8.
+
 ## [1.0.8] - 2026-05-16
 
 ### Adicionado

@@ -2,9 +2,11 @@
 <extension type="plugin" version="2.5" method="upgrade" group="hikashoppayment">
 	<name>HikaShop Stripe Payment Plugin</name>
 	<creationDate>16 May 2026</creationDate>
-	<version>1.0.8</version>
-	<author>Custom</author>
-	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
+	<version>1.0.9</version>
+	<author>Rebellica Tech &amp; Media</author>
+	<authorUrl>https://www.rebellicatm.com</authorUrl>
+	<copyright>(C) 2026 Rebellica Tech &amp; Media</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE</license>
 	<description>Stripe payment plugin for HikaShop — Cartão + Apple/Google Pay, MB WAY, Multibanco, Revolut Pay, SEPA. Sem SDK externo.</description>
 	<files>
 		<filename plugin="stripe">stripe.php</filename>

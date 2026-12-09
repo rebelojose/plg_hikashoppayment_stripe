@@ -1,11 +1,12 @@
 <?php
 /**
- * Stripe Payment Plugin for HikaShop (Joomla 5) — v1.0.6
+ * Stripe Payment Plugin for HikaShop (Joomla 5) — v1.0.9
  *
  * Suporte: Cartão + Apple Pay + Google Pay, MB WAY, Multibanco, Revolut Pay, SEPA
  * Sem SDK externo — usa cURL direto para a API Stripe.
  *
- * @license GNU/GPLv3
+ * @copyright (C) 2026 Rebellica Tech & Media
+ * @license   GNU General Public License version 2 or later; see LICENSE
  */
 defined('_JEXEC') or defined('ABSPATH') or die('Restricted access');
 

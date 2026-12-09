@@ -3,6 +3,9 @@
 Plugin de pagamento `plg_hikashoppayment_stripe`, nativo e sem dependências externas (sem SDK, sem Composer).
 Usa a API REST do Stripe diretamente via cURL e o Payment Element do Stripe.js.
 
+## Licença
+GNU General Public License versão 2 ou posterior — ver [LICENSE](LICENSE).
+
 ## Estrutura do repositório
 - `src/plg_hikashoppayment_stripe/` — ficheiros do plugin, tal como vão dentro do zip (`stripe.php`, `stripe_end.php`, `stripe.xml`)
 - `build.sh` — gera `dist/plg_hikashoppayment_stripe-<versão>.zip` (versão lida de `stripe.xml`)
