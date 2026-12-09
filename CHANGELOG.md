@@ -1,18 +1,96 @@
-# Changelog — Stripe Payment Plugin para HikaShop
+# Changelog
 
-## 1.0.8 — 2026-05-18
-- **Idioma do Stripe automático:** o formulário de pagamento passa a usar o idioma do Joomla (34 idiomas suportados pelo Stripe), com `auto` como alternativa quando o idioma não é suportado.
+Todas as alterações relevantes ao plugin **HikaShop Stripe Payment Plugin** (`plg_hikashoppayment_stripe`).
 
-## 1.0.7 — 2026-05-18
-- Formulário de pagamento do Stripe (Stripe.js e Payment Element) em português (`pt-PT`).
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/).
 
-## 1.0.6 — 2026-05-16
-- **Webhook secret separado por ambiente:** campos *Webhook Secret Teste* e *Webhook Secret Live*; o plugin usa o do modo ativo para validar a assinatura.
-- Configuração organizada por secções: Chaves de Teste, Chaves Live, Métodos de Pagamento, Estados da Encomenda e URL do Webhook (com instruções para o registar no Stripe Dashboard).
-- O campo *Cartão de Crédito / Débito* passa a indicar que inclui Apple Pay e Google Pay; a opção separada "Apple Pay / Google Pay" foi removida (na API Stripe são o mesmo tipo `card`).
-- Mensagem de chave inválida indica o prefixo esperado para o modo ativo (`sk_test_`/`pk_test_` ou `sk_live_`/`pk_live_`).
+## Compatibilidade
 
-## 1.0.0 – 1.0.5 — 2026-05-14 a 2026-05-16
-Primeiras versões: plugin nativo sem SDK, com Cartão, Apple Pay, Google Pay, MB WAY, Multibanco, Revolut Pay e SEPA,
-webhook com verificação HMAC-SHA256, e correções de compatibilidade com o HikaShop (template `stripe_end.php`,
-parâmetros lidos de `$this->payment_params`, manifesto `version="2.5"` e `noform`), seguindo a estrutura do plugin PayPal do HikaShop.
+| Componente | Estado |
+|---|---|
+| Joomla 5.x | Testado |
+| HikaShop Starter (gratuito) | Testado |
+| HikaShop Essential / Business | Não testado |
+| Joomla 6.x | Por validar |
+| PHP | 8.1+ (cURL ativo) |
+
+> Joomla 6: o código usa classes legadas (`JFactory`, `JText`, `JFilterInput`), como o próprio plugin PayPal do HikaShop. A compatibilidade depende de o HikaShop as manter disponíveis. Validar numa instalação Joomla 6 antes de a declarar.
+
+---
+
+## [1.0.8] - 2026-05-16
+
+### Adicionado
+- Idioma do formulário Stripe segue automaticamente o idioma ativo do Joomla (sites multilingues PT/EN/FR/etc.).
+- Mapeamento para os 34 idiomas suportados pelo Stripe.js. Idiomas não suportados usam `auto` (idioma do browser).
+
+## [1.0.7] - 2026-05-16
+
+### Alterado
+- Textos do Payment Element (cartão, MB WAY, Apple Pay, Revolut Pay, Multibanco) forçados a português (`locale`).
+
+## [1.0.6] - 2026-05-16
+
+### Adicionado
+- Webhook Secret separado por ambiente: **Teste** e **Live**.
+- Secções visuais no backend (Chaves de Teste, Chaves Live, Métodos, Estados).
+
+### Alterado
+- Campo "Cartão" clarificado: inclui Apple Pay e Google Pay quando disponíveis no browser.
+
+### Removido
+- Opção separada "Apple Pay / Google Pay" (é o mesmo tipo `card` na API Stripe).
+
+## [1.0.5] - 2026-05-16
+
+### Corrigido
+- Formulário de pagamento não aparecia e a encomenda ficava só "criada".
+- Template `stripe_end.php` movido para a raiz do plugin, tal como o PayPal.
+- Template passa a ler os dados via `$this->payment_params` em vez de variáveis locais.
+- Manifesto XML alinhado com o do PayPal; versão e data corretas.
+- Adicionado `hikaInput::get()->set('noform', 1)` para evitar um `<form>` extra à volta do Stripe.js.
+
+## [1.0.4] - 2026-05-16
+
+### Alterado
+- Fluxo de pagamento reescrito: o retorno do Stripe passa por `onPaymentNotification()`, que confirma o estado do PaymentIntent na API antes de redirecionar para a página de obrigado.
+- Verificação de que o PaymentIntent pertence à encomenda.
+
+## [1.0.3] - 2026-05-16
+
+### Adicionado
+- **Revolut Pay**.
+- Validação do prefixo das chaves (`sk_` / `pk_`) com mensagem de erro clara.
+
+## [1.0.2] - 2026-05-16
+
+### Adicionado
+- **Multibanco**: entidade, referência, montante e validade mostrados na própria página, com ligação ao voucher.
+- Tratamento do evento de webhook `payment_intent.requires_action`.
+
+## [1.0.1] - 2026-05-16
+
+### Corrigido
+- Erro `Attempt to assign property "payment_price_use_tax" on null` ao editar o método no backend.
+- Passam a existir as opções de apagar e ordenar métodos.
+
+### Adicionado
+- `__construct`, `$pluginConfig`, `$multiple` e `getPaymentDefaultValues()`.
+
+## [1.0.0] - 2026-05-16
+
+### Adicionado
+- Versão inicial: Cartão de crédito/débito, MB WAY, Apple Pay, Google Pay e SEPA/IBAN via Stripe Payment Intents.
+- Chamadas diretas à API Stripe por cURL, sem SDK nem Composer.
+- Verificação de assinatura do webhook (HMAC-SHA256, tolerância de 5 minutos).
+- Modo teste/live com chaves separadas.
+
+---
+
+## Notas de instalação
+
+1. Instalar o ZIP em *Extensões → Gerir → Instalar*.
+2. Ativar o plugin em *Extensões → Plugins*.
+3. Criar o método em *HikaShop → Configuração → Métodos de pagamento*.
+4. Registar o webhook no Stripe Dashboard com os eventos `payment_intent.succeeded`, `payment_intent.payment_failed` e `payment_intent.requires_action`.
+5. Para Apple Pay: verificar o domínio em *Stripe Dashboard → Settings → Payment methods → Apple Pay*.
